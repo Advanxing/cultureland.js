@@ -20,9 +20,9 @@ export class Pin {
      * // 올바르지 않은 핀번호일 경우:
      * const pin = new Pin("swasd------"); // CulturelandError [PinValidationError]: 존재하지 않는 상품권입니다.
      */
-    public constructor(pin: string)
-    public constructor(pin: CulturelandPinParts)
-    public constructor(pinPart1: string, pinPart2: string, pinPart3: string, pinPart4: string)
+    public constructor(pin: string);
+    public constructor(pin: CulturelandPinParts);
+    public constructor(pinPart1: string, pinPart2: string, pinPart3: string, pinPart4: string);
     public constructor(pin: string | CulturelandPinParts, part2?: string, part3?: string, part4?: string) {
         if (pin instanceof Array) pin = pin.join("-");
         else if (part4) pin = `${pin}-${part2}-${part3}-${part4}`;

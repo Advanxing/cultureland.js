@@ -45,22 +45,26 @@ export class CookieJar {
     add(cookies: Cookie[]): void;
     add(cookies: string | string[] | Cookie | Cookie[]): void {
         // Array-ify
-        if (typeof cookies === "string") { // string
+        if (typeof cookies === "string") {
+            // string
             const cookie = CookieJar.parse(cookies);
             if (cookie === null) return;
-            cookies = [ cookie ];
-        } else if (!Array.isArray(cookies)) { // Cookie
-            cookies = [ cookies ];
-        } else if (cookies.every(cookie => typeof cookie === "string")) { // string[]
+            cookies = [cookie];
+        } else if (!Array.isArray(cookies)) {
+            // Cookie
+            cookies = [cookies];
+        } else if (cookies.every(cookie => typeof cookie === "string")) {
+            // string[]
             cookies = CookieJar.parse(cookies);
         }
 
         const reversed = cookies.slice().reverse(); // to get the last index
         // take the last one if there are 2 or more cookies with the same key
         cookies = cookies.filter(
-            (cookie, i, cookies) => // why do i need cookies here again? wtf typescript
-                i === (cookies.length - 1) - reversed.findIndex(c => c.key === cookie.key)
-                // basically findLastIndex polyfill, idk if this code is efficient
+            (cookie, i, cookies) =>
+                // why do i need cookies here again? wtf typescript
+                i === cookies.length - 1 - reversed.findIndex(c => c.key === cookie.key)
+            // basically findLastIndex polyfill, idk if this code is efficient
         );
 
         // remove old keys (to replace with new ones)
@@ -82,18 +86,22 @@ export class CookieJar {
     set(cookie: Cookie): void;
     set(cookies: Cookie[]): void;
     set(cookies: string | string[] | Cookie | Cookie[]): void {
-        if (typeof cookies === "string") { // string
+        if (typeof cookies === "string") {
+            // string
             const cookie = CookieJar.parse(cookies);
             if (cookie === null) {
                 this._cookies = [];
             } else {
-                this._cookies = [ cookie ];
+                this._cookies = [cookie];
             }
-        } else if (!Array.isArray(cookies)) { // Cookie
-            this._cookies = [ cookies ];
-        } else if (cookies.every(cookie => typeof cookie === "string")) { // string[]
+        } else if (!Array.isArray(cookies)) {
+            // Cookie
+            this._cookies = [cookies];
+        } else if (cookies.every(cookie => typeof cookie === "string")) {
+            // string[]
             this._cookies = CookieJar.parse(cookies);
-        } else { // Cookie[]
+        } else {
+            // Cookie[]
             this._cookies = cookies;
         }
     }
@@ -119,7 +127,8 @@ export class CookieJar {
     toString() {
         const cookies: string[] = [];
         for (const cookie of this._cookies) {
-            const cookieString = encodeURIComponent(cookie.key) + "=" + encodeURIComponent(cookie.value).replace(/%20/g, "+");
+            const cookieString =
+                encodeURIComponent(cookie.key) + "=" + encodeURIComponent(cookie.value).replace(/%20/g, "+");
             cookies.push(cookieString);
         }
 

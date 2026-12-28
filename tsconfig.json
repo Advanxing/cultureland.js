@@ -1,5 +1,5 @@
 {
-  "$schema": "https://www.schemastore.org/tsconfig.json",
+    "$schema": "https://www.schemastore.org/tsconfig.json",
     "compilerOptions": {
         "target": "ES2026",
         "module": "ESNext",

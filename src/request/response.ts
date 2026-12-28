@@ -30,7 +30,10 @@ export function checkLookup(message: unknown, expected: "성공" | "정상") {
     invalidResponse();
 }
 
-export function assertStrings<K extends string>(value: unknown, ...fields: K[]): asserts value is Record<string, unknown> & Record<K, string> {
+export function assertStrings<K extends string>(
+    value: unknown,
+    ...fields: K[]
+): asserts value is Record<string, unknown> & Record<K, string> {
     assertObject(value);
     for (const field of fields) {
         if (typeof value[field] !== "string") invalidResponse();
