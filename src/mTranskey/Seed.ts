@@ -7,6 +7,57 @@ const SS2 = [0xa1a82989, 0x81840585, 0xd2d416c6, 0xd3d013c3, 0x50541444, 0x111c1
 const SS3 = [0x08303838, 0xc8e0e828, 0x0d212c2d, 0x86a2a426, 0xcfc3cc0f, 0xced2dc1e, 0x83b3b033, 0x88b0b838, 0x8fa3ac2f, 0x40606020, 0x45515415, 0xc7c3c407, 0x44404404, 0x4f636c2f, 0x4b63682b, 0x4b53581b, 0xc3c3c003, 0x42626022, 0x03333033, 0x85b1b435, 0x09212829, 0x80a0a020, 0xc2e2e022, 0x87a3a427, 0xc3d3d013, 0x81919011, 0x01111011, 0x06020406, 0x0c101c1c, 0x8cb0bc3c, 0x06323436, 0x4b43480b, 0xcfe3ec2f, 0x88808808, 0x4c606c2c, 0x88a0a828, 0x07131417, 0xc4c0c404, 0x06121416, 0xc4f0f434, 0xc2c2c002, 0x45414405, 0xc1e1e021, 0xc6d2d416, 0x0f333c3f, 0x0d313c3d, 0x8e828c0e, 0x88909818, 0x08202828, 0x4e424c0e, 0xc6f2f436, 0x0e323c3e, 0x85a1a425, 0xc9f1f839, 0x0d010c0d, 0xcfd3dc1f, 0xc8d0d818, 0x0b23282b, 0x46626426, 0x4a72783a, 0x07232427, 0x0f232c2f, 0xc1f1f031, 0x42727032, 0x42424002, 0xc4d0d414, 0x41414001, 0xc0c0c000, 0x43737033, 0x47636427, 0x8ca0ac2c, 0x8b83880b, 0xc7f3f437, 0x8da1ac2d, 0x80808000, 0x0f131c1f, 0xcac2c80a, 0x0c202c2c, 0x8aa2a82a, 0x04303434, 0xc2d2d012, 0x0b03080b, 0xcee2ec2e, 0xc9e1e829, 0x4d515c1d, 0x84909414, 0x08101818, 0xc8f0f838, 0x47535417, 0x8ea2ac2e, 0x08000808, 0xc5c1c405, 0x03131013, 0xcdc1cc0d, 0x86828406, 0x89b1b839, 0xcff3fc3f, 0x4d717c3d, 0xc1c1c001, 0x01313031, 0xc5f1f435, 0x8a82880a, 0x4a62682a, 0x81b1b031, 0xc1d1d011, 0x00202020, 0xc7d3d417, 0x02020002, 0x02222022, 0x04000404, 0x48606828, 0x41717031, 0x07030407, 0xcbd3d81b, 0x8d919c1d, 0x89919819, 0x41616021, 0x8eb2bc3e, 0xc6e2e426, 0x49515819, 0xcdd1dc1d, 0x41515011, 0x80909010, 0xccd0dc1c, 0x8a92981a, 0x83a3a023, 0x8ba3a82b, 0xc0d0d010, 0x81818001, 0x0f030c0f, 0x47434407, 0x0a12181a, 0xc3e3e023, 0xcce0ec2c, 0x8d818c0d, 0x8fb3bc3f, 0x86929416, 0x4b73783b, 0x4c505c1c, 0x82a2a022, 0x81a1a021, 0x43636023, 0x03232023, 0x4d414c0d, 0xc8c0c808, 0x8e929c1e, 0x8c909c1c, 0x0a32383a, 0x0c000c0c, 0x0e222c2e, 0x8ab2b83a, 0x4e626c2e, 0x8f939c1f, 0x4a52581a, 0xc2f2f032, 0x82929012, 0xc3f3f033, 0x49414809, 0x48707838, 0xccc0cc0c, 0x05111415, 0xcbf3f83b, 0x40707030, 0x45717435, 0x4f737c3f, 0x05313435, 0x00101010, 0x03030003, 0x44606424, 0x4d616c2d, 0xc6c2c406, 0x44707434, 0xc5d1d415, 0x84b0b434, 0xcae2e82a, 0x09010809, 0x46727436, 0x09111819, 0xcef2fc3e, 0x40404000, 0x02121012, 0xc0e0e020, 0x8db1bc3d, 0x05010405, 0xcaf2f83a, 0x01010001, 0xc0f0f030, 0x0a22282a, 0x4e525c1e, 0x89a1a829, 0x46525416, 0x43434003, 0x85818405, 0x04101414, 0x89818809, 0x8b93981b, 0x80b0b030, 0xc5e1e425, 0x48404808, 0x49717839, 0x87939417, 0xccf0fc3c, 0x0e121c1e, 0x82828002, 0x01212021, 0x8c808c0c, 0x0b13181b, 0x4f535c1f, 0x47737437, 0x44505414, 0x82b2b032, 0x0d111c1d, 0x05212425, 0x4f434c0f, 0x00000000, 0x46424406, 0xcde1ec2d, 0x48505818, 0x42525012, 0xcbe3e82b, 0x4e727c3e, 0xcad2d81a, 0xc9c1c809, 0xcdf1fc3d, 0x00303030, 0x85919415, 0x45616425, 0x0c303c3c, 0x86b2b436, 0xc4e0e424, 0x8bb3b83b, 0x4c707c3c, 0x0e020c0e, 0x40505010, 0x09313839, 0x06222426, 0x02323032, 0x84808404, 0x49616829, 0x83939013, 0x07333437, 0xc7e3e427, 0x04202424, 0x84a0a424, 0xcbc3c80b, 0x43535013, 0x0a02080a, 0x87838407, 0xc9d1d819, 0x4c404c0c, 0x83838003, 0x8f838c0f, 0xcec2cc0e, 0x0b33383b, 0x4a42480a, 0x87b3b437];
 const KC = [0x9e3779b9, 0x3c6ef373, 0x78dde6e6, 0xf1bbcdcc, 0xe3779b99, 0xc6ef3733, 0x8dde6e67, 0x1bbcdccf, 0x3779b99e, 0x6ef3733c, 0xdde6e678, 0xbbcdccf1, 0x779b99e3, 0xef3733c6, 0xde6e678d, 0xbcdccf1b];
 
+function read(values: ArrayLike<number>, index: number): number {
+    const value = values[index];
+    if (value === undefined) throw new RangeError("SEED 입력에 필요한 값이 없습니다.");
+    return value;
+}
+
+// 기존 라운드 함수는 한 단어를 배열에 담아 직접 갱신합니다.
+function readWord(bytes: ArrayLike<number>, offset: number): [number] {
+    let word = 0;
+    for (let i = 0; i < 4; i++) {
+        word = (word << 8) ^ (read(bytes, offset + i) & 0xff);
+    }
+    return [word];
+}
+
+function substitute(value: number) {
+    return read(SS0, Seed.GetB0(value)) ^ read(SS1, Seed.GetB1(value)) ^
+        read(SS2, Seed.GetB2(value)) ^ read(SS3, Seed.GetB3(value));
+}
+
+function processBlock(input: number[], roundKeys: number[], output: number[], mode: "encrypt" | "decrypt") {
+    const left0 = readWord(input, 0);
+    const left1 = readWord(input, 4);
+    const right0 = readWord(input, 8);
+    const right1 = readWord(input, 12);
+    const key: [number, number] = [0, 0];
+
+    // 복호화할 때는 라운드 키 쌍을 역순으로 사용합니다.
+    for (let round = 0; round < KC.length; round++) {
+        const offset = 2 * (mode === "encrypt" ? round : KC.length - 1 - round);
+        key[0] = read(roundKeys, offset);
+        key[1] = read(roundKeys, offset + 1);
+        if (round % 2 === 0) Seed.SeedRound(left0, left1, right0, right1, key);
+        else Seed.SeedRound(right0, right1, left0, left1, key);
+    }
+
+    for (let i = 0; i < 4; i++) {
+        const shift = 8 * (3 - i);
+        output[i] = (right0[0] >>> shift) & 0xff;
+        output[4 + i] = (right1[0] >>> shift) & 0xff;
+        output[8 + i] = (left0[0] >>> shift) & 0xff;
+        output[12 + i] = (left1[0] >>> shift) & 0xff;
+    }
+}
+
+function writeRoundKey(key: number[], a: number, b: number, c: number, d: number, round: number) {
+    const constant = read(KC, round);
+    key[0] = substitute(a + c - constant);
+    key[1] = substitute(b + constant - d);
+}
+
 export class Seed {
     public static GetB0(A: number) {
         return (0x000000ff & (A));
@@ -25,7 +76,7 @@ export class Seed {
     }
 
     public EndianChange(a: number[]) {
-        a[0] = (a[0] >>> 24) | (a[0] << 24) | ((a[0] << 8) & 0x00ff0000) | ((a[0] >>> 8) & 0x0000ff00);
+        a[0] = this._EndianChange(read(a, 0));
     }
 
     public _EndianChange(a: number) {
@@ -34,277 +85,65 @@ export class Seed {
 
     public static SeedRound(a: number[], b: number[], c: number[], d: number[], K: number[]) {
         let f = 0, T11 = 0;
-        let e = c[0] ^ K[0];
-        let T1 = d[0] ^ K[1];
+        let e = read(c, 0) ^ read(K, 0);
+        let T1 = read(d, 0) ^ read(K, 1);
         T1 ^= e;
         f = (e < 0) ? (e & 0x7fffffff) | (0x80000000) : (e);
-        T1 = SS0[Seed.GetB0(T1)] ^ SS1[Seed.GetB1(T1)] ^ SS2[Seed.GetB2(T1)] ^ SS3[Seed.GetB3(T1)];
+        T1 = substitute(T1);
         T11 = (T1 < 0) ? (T1 & 0x7fffffff) | (0x80000000) : (T1);
         f += T11;
-        e = SS0[Seed.GetB0(f)] ^ SS1[Seed.GetB1(f)] ^ SS2[Seed.GetB2(f)] ^ SS3[Seed.GetB3(f)];
+        e = substitute(f);
         f = (e < 0) ? (e & 0x7fffffff) | (0x80000000) : (e);
         T11 += f;
-        T1 = SS0[Seed.GetB0(T11)] ^ SS1[Seed.GetB1(T11)] ^ SS2[Seed.GetB2(T11)] ^ SS3[Seed.GetB3(T11)];
+        T1 = substitute(T11);
         T11 = (T1 < 0) ? (T1 & 0x7fffffff) | (0x80000000) : (T1);
         f += T11;
-        a[0] ^= f;
-        b[0] ^= T11;
+        a[0] = read(a, 0) ^ f;
+        b[0] = read(b, 0) ^ T11;
     }
 
     public static SeedEncrypt(a: number[], b: number[], c: number[]) {
-        const d = [0];
-        const e = [0];
-        const f = [0];
-        const g = [0];
-        const K: number[] = new Array(2);
-        let h = 0;
-        d[0] = (a[0] & 0x000000ff);
-        d[0] = ((d[0]) << 8) ^ (a[1] & 0x000000ff);
-        d[0] = ((d[0]) << 8) ^ (a[2] & 0x000000ff);
-        d[0] = ((d[0]) << 8) ^ (a[3] & 0x000000ff);
-        e[0] = (a[4] & 0x000000ff);
-        e[0] = ((e[0]) << 8) ^ (a[5] & 0x000000ff);
-        e[0] = ((e[0]) << 8) ^ (a[6] & 0x000000ff);
-        e[0] = ((e[0]) << 8) ^ (a[7] & 0x000000ff);
-        f[0] = (a[8] & 0x000000ff);
-        f[0] = ((f[0]) << 8) ^ (a[9] & 0x000000ff);
-        f[0] = ((f[0]) << 8) ^ (a[10] & 0x000000ff);
-        f[0] = ((f[0]) << 8) ^ (a[11] & 0x000000ff);
-        g[0] = (a[12] & 0x000000ff);
-        g[0] = ((g[0]) << 8) ^ (a[13] & 0x000000ff);
-        g[0] = ((g[0]) << 8) ^ (a[14] & 0x000000ff);
-        g[0] = ((g[0]) << 8) ^ (a[15] & 0x000000ff);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(d, e, f, g, K);
-        K[0] = b[h++];
-        K[1] = b[h++];
-        Seed.SeedRound(f, g, d, e, K);
-        for (var i = 0; i < 4; i++) {
-            c[i] = (((f[0]) >>> (8 * (3 - i))) & 0xff);
-            c[4 + i] = (((g[0]) >>> (8 * (3 - i))) & 0xff);
-            c[8 + i] = (((d[0]) >>> (8 * (3 - i))) & 0xff);
-            c[12 + i] = (((e[0]) >>> (8 * (3 - i))) & 0xff);
-        }
+        processBlock(a, b, c, "encrypt");
     }
 
     public static SeedDecrypt(a: number[], b: number[], c: number[]) {
-        const d = [0];
-        const e = [0];
-        const f = [0];
-        const g = [0];
-        const K: number[] = new Array(2);
-        let h = 31;
-        d[0] = (a[0] & 0x000000ff);
-        d[0] = ((d[0]) << 8) ^ (a[1] & 0x000000ff);
-        d[0] = ((d[0]) << 8) ^ (a[2] & 0x000000ff);
-        d[0] = ((d[0]) << 8) ^ (a[3] & 0x000000ff);
-        e[0] = (a[4] & 0x000000ff);
-        e[0] = ((e[0]) << 8) ^ (a[5] & 0x000000ff);
-        e[0] = ((e[0]) << 8) ^ (a[6] & 0x000000ff);
-        e[0] = ((e[0]) << 8) ^ (a[7] & 0x000000ff);
-        f[0] = (a[8] & 0x000000ff);
-        f[0] = ((f[0]) << 8) ^ (a[9] & 0x000000ff);
-        f[0] = ((f[0]) << 8) ^ (a[10] & 0x000000ff);
-        f[0] = ((f[0]) << 8) ^ (a[11] & 0x000000ff);
-        g[0] = (a[12] & 0x000000ff);
-        g[0] = ((g[0]) << 8) ^ (a[13] & 0x000000ff);
-        g[0] = ((g[0]) << 8) ^ (a[14] & 0x000000ff);
-        g[0] = ((g[0]) << 8) ^ (a[15] & 0x000000ff);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(f, g, d, e, K);
-        K[1] = b[h--];
-        K[0] = b[h--];
-        Seed.SeedRound(d, e, f, g, K);
-        K[1] = b[h--];
-        K[0] = b[h];
-        Seed.SeedRound(f, g, d, e, K);
-        for (var i = 0; i < 4; i++) {
-            c[i] = (((f[0]) >>> (8 * (3 - i))) & 0xff);
-            c[4 + i] = (((g[0]) >>> (8 * (3 - i))) & 0xff);
-            c[8 + i] = (((d[0]) >>> (8 * (3 - i))) & 0xff);
-            c[12 + i] = (((e[0]) >>> (8 * (3 - i))) & 0xff);
-        }
+        processBlock(a, b, c, "decrypt");
     }
 
     public static EncRoundKeyUpdate0(K: number[], A: number[], B: number[], C: number[], D: number[], Z: number) {
-        const a = A[0];
-        A[0] = (A[0] >>> 8) ^ (B[0] << 24);
-        B[0] = (B[0] >>> 8) ^ (a << 24);
-        const b = A[0] + C[0] - KC[Z];
-        const c = B[0] + KC[Z] - D[0];
-        K[0] = SS0[Seed.GetB0(b)] ^ SS1[Seed.GetB1(b)] ^ SS2[Seed.GetB2(b)] ^ SS3[Seed.GetB3(b)];
-        K[1] = SS0[Seed.GetB0(c)] ^ SS1[Seed.GetB1(c)] ^ SS2[Seed.GetB2(c)] ^ SS3[Seed.GetB3(c)];
+        const a = read(A, 0);
+        const b = read(B, 0);
+        A[0] = (a >>> 8) ^ (b << 24);
+        B[0] = (b >>> 8) ^ (a << 24);
+        writeRoundKey(K, A[0], B[0], read(C, 0), read(D, 0), Z);
     }
 
     public static EncRoundKeyUpdate1(K: number[], A: number[], B: number[], C: number[], D: number[], Z: number) {
-        const a = C[0];
-        C[0] = (C[0] << 8) ^ (D[0] >>> 24);
-        D[0] = (D[0] << 8) ^ (a >>> 24);
-        const b = A[0] + C[0] - KC[Z];
-        const T11 = B[0] + KC[Z] - D[0];
-        K[0] = SS0[Seed.GetB0(b)] ^ SS1[Seed.GetB1(b)] ^ SS2[Seed.GetB2(b)] ^ SS3[Seed.GetB3(b)];
-        K[1] = SS0[Seed.GetB0(T11)] ^ SS1[Seed.GetB1(T11)] ^ SS2[Seed.GetB2(T11)] ^ SS3[Seed.GetB3(T11)]
+        const c = read(C, 0);
+        const d = read(D, 0);
+        C[0] = (c << 8) ^ (d >>> 24);
+        D[0] = (d << 8) ^ (c >>> 24);
+        writeRoundKey(K, read(A, 0), read(B, 0), C[0], D[0], Z);
     }
 
     public static SeedRoundKey(a: number[], b: Uint8Array) {
-        const A: number[] = new Array(1);
-        const B: number[]  = new Array(1);
-        const C: number[] = new Array(1);
-        const D: number[] = new Array(1);
-        const K: number[] = new Array(2);
-        let d = 2;
-        A[0] = (b[0] & 0x000000ff);
-        A[0] = (A[0] << 8) ^ (b[1] & 0x000000ff);
-        A[0] = (A[0] << 8) ^ (b[2] & 0x000000ff);
-        A[0] = (A[0] << 8) ^ (b[3] & 0x000000ff);
-        B[0] = (b[4] & 0x000000ff);
-        B[0] = (B[0] << 8) ^ (b[5] & 0x000000ff);
-        B[0] = (B[0] << 8) ^ (b[6] & 0x000000ff);
-        B[0] = (B[0] << 8) ^ (b[7] & 0x000000ff);
-        C[0] = (b[8] & 0x000000ff);
-        C[0] = (C[0] << 8) ^ (b[9] & 0x000000ff);
-        C[0] = (C[0] << 8) ^ (b[10] & 0x000000ff);
-        C[0] = (C[0] << 8) ^ (b[11] & 0x000000ff);
-        D[0] = (b[12] & 0x000000ff);
-        D[0] = (D[0] << 8) ^ (b[13] & 0x000000ff);
-        D[0] = (D[0] << 8) ^ (b[14] & 0x000000ff);
-        D[0] = (D[0] << 8) ^ (b[15] & 0x000000ff);
-        const c = A[0] + C[0] - KC[0];
-        const T1 = B[0] - D[0] + KC[0];
-        a[0] = SS0[Seed.GetB0(c)] ^ SS1[Seed.GetB1(c)] ^ SS2[Seed.GetB2(c)] ^ SS3[Seed.GetB3(c)];
-        a[1] = SS0[Seed.GetB0(T1)] ^ SS1[Seed.GetB1(T1)] ^ SS2[Seed.GetB2(T1)] ^ SS3[Seed.GetB3(T1)];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 1);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 2);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 3);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 4);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 5);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 6);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 7);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 8);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 9);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 10);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 11);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 12);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 13);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate1(K, A, B, C, D, 14);
-        a[d++] = K[0];
-        a[d++] = K[1];
-        Seed.EncRoundKeyUpdate0(K, A, B, C, D, 15);
-        a[d++] = K[0];
-        a[d++] = K[1];
+        const A = readWord(b, 0);
+        const B = readWord(b, 4);
+        const C = readWord(b, 8);
+        const D = readWord(b, 12);
+        const key: [number, number] = [0, 0];
+
+        writeRoundKey(a, A[0], B[0], C[0], D[0], 0);
+        for (let round = 1; round < KC.length; round++) {
+            if (round % 2 === 1) Seed.EncRoundKeyUpdate0(key, A, B, C, D, round);
+            else Seed.EncRoundKeyUpdate1(key, A, B, C, D, round);
+            a[round * 2] = key[0];
+            a[round * 2 + 1] = key[1];
+        }
     }
 
     public static SeedXor(a: number[], b: number[], c: number[]) {
-        for (let i = 0; i < 16; i++) a[i] = (b[i] ^ c[i]);
+        for (let i = 0; i < 16; i++) a[i] = read(b, i) ^ read(c, i);
     }
 
     public static SeedSetKey(a: number[], b: Uint8Array) {
@@ -312,7 +151,7 @@ export class Seed {
     }
 
     public static ArrayCopy(a: number[], b: number, c: number[], d: number, e: number) {
-        for (var i = b; i < (b + e); i++) c[d++] = a[i];
+        for (let i = b; i < b + e; i++) c[d++] = read(a, i);
     }
 
     public static SeedEncryptEcb(a: number[], b: number[], c: number[]) {
@@ -327,49 +166,51 @@ export class Seed {
         let i = 0;
         const blockSize = d / 16;
         const remainLen = d % 16;
-        const f = new Array(blockSize * 16 + remainLen);
-        const g = new Array(16);
-        const h = new Array(16);
-        const j = new Array(16);
-        Seed.ArrayCopy(b, 0, j, 0, 16);
+        const result: number[] = [];
+        const workBlock: number[] = [];
+        const inputBlock: number[] = [];
+        const previousBlock: number[] = [];
+
+        Seed.ArrayCopy(b, 0, previousBlock, 0, 16);
         for (; i < blockSize; i++) {
-            Seed.ArrayCopy(c, i * 16, h, 0, 16);
-            Seed.SeedXor(g, h, j);
-            Seed.SeedEncryptEcb(g, g, a);
-            Seed.ArrayCopy(g, 0, f, i * 16, 16);
-            Seed.ArrayCopy(g, 0, j, 0, 16);
+            Seed.ArrayCopy(c, i * 16, inputBlock, 0, 16);
+            Seed.SeedXor(workBlock, inputBlock, previousBlock);
+            Seed.SeedEncryptEcb(workBlock, workBlock, a);
+            Seed.ArrayCopy(workBlock, 0, result, i * 16, 16);
+            Seed.ArrayCopy(workBlock, 0, previousBlock, 0, 16);
         }
-        if (remainLen != 0) Seed.ArrayCopy(c, i * 16, f, i * 16, remainLen);
-        Seed.ArrayCopy(f, 0, e, 0, blockSize * 16 + remainLen);
+        if (remainLen != 0) Seed.ArrayCopy(c, i * 16, result, i * 16, remainLen);
+        Seed.ArrayCopy(result, 0, e, 0, blockSize * 16 + remainLen);
     }
 
     public static SeedDecryptCbc(a: number[], b: number[], c: number[], d: number, e: number[]) {
         let i = 0;
         const blockSize = d / 16;
         const remainLen = d % 16;
-        const f = new Array(16 * blockSize);
-        const g = new Array(16);
-        const h = new Array(16);
-        const j = new Array(16);
-        Seed.ArrayCopy(b, 0, j, 0, 16);
+        const result: number[] = [];
+        const workBlock: number[] = [];
+        const inputBlock: number[] = [];
+        const previousBlock: number[] = [];
+
+        Seed.ArrayCopy(b, 0, previousBlock, 0, 16);
         for (; i < blockSize; i++) {
-            Seed.ArrayCopy(c, i * 16, h, 0, 16);
-            Seed.SeedDecryptEcb(g, h, a);
-            Seed.SeedXor(g, g, j);
-            Seed.ArrayCopy(g, 0, f, i * 16, 16);
-            Seed.ArrayCopy(h, 0, j, 0, 16);
+            Seed.ArrayCopy(c, i * 16, inputBlock, 0, 16);
+            Seed.SeedDecryptEcb(workBlock, inputBlock, a);
+            Seed.SeedXor(workBlock, workBlock, previousBlock);
+            Seed.ArrayCopy(workBlock, 0, result, i * 16, 16);
+            Seed.ArrayCopy(inputBlock, 0, previousBlock, 0, 16);
         }
         if (remainLen != 0) {
-            Seed.ArrayCopy(c, i * 16, f, i * 16, remainLen);
+            Seed.ArrayCopy(c, i * 16, result, i * 16, remainLen);
         }
-        Seed.ArrayCopy(f, 0, e, 0, blockSize * 16 + remainLen);
+        Seed.ArrayCopy(result, 0, e, 0, blockSize * 16 + remainLen);
     }
 
     public static SeedEnc(geo: string, sessionKey: Uint8Array) {
         const iv = [0x4d, 0x6f, 0x62, 0x69, 0x6c, 0x65, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x4b, 0x65, 0x79, 0x31, 0x30];
-        const inData: number[] = new Array(64);
-        const outData: number[] = new Array(64);
-        const roundKey: number[] = new Array(32);
+        const inData = Array.from({ length: 64 }, () => 0);
+        const outData: number[] = [];
+        const roundKey: number[] = [];
 
         let i = 0;
         for (; i < geo.length; i++) {
