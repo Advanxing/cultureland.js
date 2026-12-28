@@ -1,4 +1,4 @@
-﻿import { parse } from "node-html-parser";
+import { parse } from "node-html-parser";
 import pkg from "../package.json";
 import CulturelandError from "./CulturelandError";
 import mTranskey from "./mTranskey/Transkey";
