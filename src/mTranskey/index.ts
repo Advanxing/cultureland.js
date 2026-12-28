@@ -1,7 +1,7 @@
-import mTranskey from "./Transkey.js";
+import mTranskey from "./Transkey";
 
-export * from "./RSA.js";
-export * from "./Keypad.js";
-export * from "./Seed.js";
-export * from "./types.js";
+export * from "./RSA";
+export * from "./Keypad";
+export * from "./Seed";
+export type * from "./types";
 export default mTranskey;

@@ -1,4 +1,4 @@
-import Pin from "./Pin";
+import type Pin from "./Pin";
 
 /**
  * @example

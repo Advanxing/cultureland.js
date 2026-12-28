@@ -1,4 +1,4 @@
-import { type CulturelandErrorNames } from "./types";
+import type { CulturelandErrorNames } from "./types";
 
 /**
  * 커스텀 오류 클래스입니다.

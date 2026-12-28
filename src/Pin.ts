@@ -1,5 +1,5 @@
 import CulturelandError from "./CulturelandError";
-import { type CulturelandPinParts } from "./types";
+import type { CulturelandPinParts } from "./types";
 
 /**
  * 핀번호를 관리하는 클래스입니다.

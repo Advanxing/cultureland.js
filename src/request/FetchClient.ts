@@ -1,4 +1,4 @@
-import CookieJar from "./CookieJar";
+import type CookieJar from "./CookieJar";
 import { mergeHeaders } from "./headers";
 
 /**

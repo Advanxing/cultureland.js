@@ -1,9 +1,9 @@
 import crypto from "crypto";
-import { rsaEncrypt, CULTURELAND_PUBLICKEY } from "./RSA.js";
-import Keypad from "./Keypad.js";
-import { type ServletData } from "./types.js";
-import CulturelandError from "../CulturelandError.js";
-import FetchClient from "../request/FetchClient.js";
+import { rsaEncrypt, CULTURELAND_PUBLICKEY } from "./RSA";
+import Keypad from "./Keypad";
+import type { ServletData } from "./types";
+import CulturelandError from "../CulturelandError";
+import type FetchClient from "../request/FetchClient";
 
 function parseKeyPositions(section: string, keyboard: "qwerty" | "number"): [number, number][] {
     const keys = section.split(keyboard + "Mobile.push(key);").slice(0, -1);

@@ -1,13 +1,13 @@
 ﻿import { parse } from "node-html-parser";
 import pkg from "../package.json";
-import CulturelandError from "./CulturelandError.js";
-import mTranskey from "./mTranskey/Transkey.js";
-import Pin from "./Pin.js";
-import FetchClient from "./request/FetchClient.js";
-import CookieJar from "./request/CookieJar.js";
-import { mergeHeaders } from "./request/headers.js";
-import { assertObject, assertStrings, checkLookup, invalidResponse, readItems, readJson, readObject } from "./request/response.js";
-import type * as Types from "./types.js";
+import CulturelandError from "./CulturelandError";
+import mTranskey from "./mTranskey/Transkey";
+import Pin from "./Pin";
+import FetchClient from "./request/FetchClient";
+import CookieJar from "./request/CookieJar";
+import { mergeHeaders } from "./request/headers";
+import { assertObject, assertStrings, checkLookup, invalidResponse, readItems, readJson, readObject } from "./request/response";
+import type * as Types from "./types";
 
 export class Cultureland {
     private _cookieJar = new CookieJar();

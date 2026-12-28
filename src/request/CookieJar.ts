@@ -1,4 +1,4 @@
-import { type Cookie } from "../types";
+import type { Cookie } from "../types";
 
 /**
  * 쿠키를 관리하는 쿠키 저장소입니다.

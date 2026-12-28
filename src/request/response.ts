@@ -1,4 +1,4 @@
-import CulturelandError from "../CulturelandError.js";
+import CulturelandError from "../CulturelandError";
 
 export function invalidResponse(): never {
     throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
