@@ -44,35 +44,23 @@ export class CookieJar {
     add(cookie: Cookie): void;
     add(cookies: Cookie[]): void;
     add(cookies: string | string[] | Cookie | Cookie[]): void {
-        // Array-ify
         if (typeof cookies === "string") {
-            // string
             const cookie = CookieJar.parse(cookies);
             if (cookie === null) return;
             cookies = [cookie];
         } else if (!Array.isArray(cookies)) {
-            // Cookie
             cookies = [cookies];
         } else if (cookies.every(cookie => typeof cookie === "string")) {
-            // string[]
             cookies = CookieJar.parse(cookies);
         }
 
-        const reversed = cookies.slice().reverse(); // to get the last index
-        // take the last one if there are 2 or more cookies with the same key
-        cookies = cookies.filter(
-            (cookie, i, cookies) =>
-                // why do i need cookies here again? wtf typescript
-                i === cookies.length - 1 - reversed.findIndex(c => c.key === cookie.key)
-            // basically findLastIndex polyfill, idk if this code is efficient
-        );
+        const uniqueCookies = cookies.filter(({ key }, i) => i === cookies.findLastIndex(cookie => cookie.key === key));
 
-        // remove old keys (to replace with new ones)
-        for (const cookie of cookies) {
+        for (const cookie of uniqueCookies) {
             this.remove(cookie.key);
         }
 
-        this._cookies.push(...cookies);
+        this._cookies.push(...uniqueCookies);
     }
 
     /**
