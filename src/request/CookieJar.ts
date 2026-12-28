@@ -1,4 +1,4 @@
-import { Cookie } from "../types";
+import { type Cookie } from "../types";
 
 /**
  * 쿠키를 관리하는 쿠키 저장소입니다.
@@ -144,13 +144,13 @@ export class CookieJar {
             return parsedCookies;
         }
 
-        const parsed = cookies.split(";")[0].split("=").map(decodeURIComponent);
-        // not a proper set-cookie value
-        if (parsed.length < 2) return null;
+        const [pair = ""] = cookies.split(";", 1);
+        const separator = pair.indexOf("=");
+        if (separator === -1) return null;
 
         return {
-            key: parsed.shift()!,
-            value: parsed.join("=")
+            key: decodeURIComponent(pair.slice(0, separator)),
+            value: decodeURIComponent(pair.slice(separator + 1))
         };
     }
 }
