@@ -5,13 +5,13 @@ import mTranskey from "./mTranskey/Transkey.js";
 import Pin from "./Pin.js";
 import FetchClient from "./request/FetchClient.js";
 import CookieJar from "./request/CookieJar.js";
+import { mergeHeaders } from "./request/headers.js";
 import { assertObject, assertStrings, checkLookup, invalidResponse, readItems, readJson, readObject } from "./request/response.js";
 import type * as Types from "./types.js";
 
 export class Cultureland {
     private _cookieJar = new CookieJar();
     private _client: FetchClient;
-    private _requestInit: RequestInit = {};
     private _userInfo?: Types.CulturelandUser;
     private _id: string | null = null;
     private _keepLoginInfo: string | null = null;
@@ -21,12 +21,13 @@ export class Cultureland {
      * 로그인, 잔액조회, 충전, 선물, 전환 등 자주 사용되는 대부분의 기능을 지원합니다.
      */
     public constructor(requestInit?: RequestInit) {
-        if (requestInit) this._requestInit = requestInit;
-        this._requestInit.headers = {
-            "User-Agent": `cultureland.js/${pkg.version} (${pkg.repository.url})`,
-            ...requestInit?.headers
-        };
-        this._client = new FetchClient(this._cookieJar, this._requestInit);
+        this._client = new FetchClient(this._cookieJar, {
+            ...requestInit,
+            headers: mergeHeaders(
+                { "User-Agent": `cultureland.js/${pkg.version} (${pkg.repository.url})` },
+                requestInit?.headers
+            )
+        });
     }
 
     public get cookieJar() {
