@@ -5,7 +5,8 @@ import mTranskey from "./mTranskey/Transkey.js";
 import Pin from "./Pin.js";
 import FetchClient from "./request/FetchClient.js";
 import CookieJar from "./request/CookieJar.js";
-import * as Types from "./types.js";
+import { assertObject, assertStrings, checkLookup, invalidResponse, readItems, readJson, readObject } from "./request/response.js";
+import type * as Types from "./types.js";
 
 export class Cultureland {
     private _cookieJar = new CookieJar();
@@ -90,7 +91,7 @@ export class Cultureland {
             }
         });
 
-        const voucherData: Types.VoucherResponse = await voucherDataRequest.json();
+        const voucherData = await readObject(voucherDataRequest);
 
         if (voucherData.resultCd !== "0") {
             if (voucherData.resultCd === "1") {
@@ -100,19 +101,25 @@ export class Cultureland {
             }
         }
 
-        const resultOther: Types.VoucherResultOther = JSON.parse(voucherData.resultOther);
+        if (typeof voucherData.resultOther !== "string") invalidResponse();
+        const details = await readJson(voucherData.resultOther);
+        if (!Array.isArray(details)) invalidResponse();
+        const voucher: unknown = details[0];
+        assertStrings(voucher, "CertNo", "RegDate", "ExpiryDate");
+        if (typeof voucher.FaceValue !== "number" || typeof voucher.Balance !== "number") invalidResponse();
+        const history = readItems(voucherData.resultMsg, "GCSubMemberName", "Store_name", "levyamount", "LevyDate", "LevyTime");
 
         return {
-            amount: resultOther[0].FaceValue,
-            balance: resultOther[0].Balance,
-            certNumber: resultOther[0].CertNo,
-            createdDate: resultOther[0].RegDate,
-            expiryDate: resultOther[0].ExpiryDate,
-            spendHistory: voucherData.resultMsg.map(res => ({
-                title: res.item.GCSubMemberName,
-                merchantName: res.item.Store_name,
-                amount: parseInt(res.item.levyamount),
-                timestamp: Date.parse(res.item.LevyDate.replace(/^(\d{6})/g, "$1 ") + res.item.LevyTime.replace(/(\d{2})(\d{2})(\d{2})/, " $1:$2:$3"))
+            amount: voucher.FaceValue,
+            balance: voucher.Balance,
+            certNumber: voucher.CertNo,
+            createdDate: voucher.RegDate,
+            expiryDate: voucher.ExpiryDate,
+            spendHistory: history.map(item => ({
+                title: item.GCSubMemberName,
+                merchantName: item.Store_name,
+                amount: parseInt(item.levyamount),
+                timestamp: Date.parse(item.LevyDate.replace(/^(\d{6})/g, "$1 ") + item.LevyTime.replace(/(\d{2})(\d{2})(\d{2})/, " $1:$2:$3"))
             }))
         };
     }
@@ -128,11 +135,9 @@ export class Cultureland {
 
         const balanceRequest = await this.client.post("https://m.cultureland.co.kr/tgl/getBalance.json");
 
-        const balance: Types.BalanceResponse = await balanceRequest.json();
-        if (balance.resultMessage !== "성공") {
-            if (balance.resultMessage) throw new CulturelandError("LookupError", balance.resultMessage);
-            else throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
-        }
+        const balance = await readObject(balanceRequest);
+        checkLookup(balance.resultMessage, "성공");
+        assertStrings(balance, "blnAmt", "bnkAmt", "myCash");
 
         return {
             balance: parseInt(balance.blnAmt),
@@ -175,7 +180,7 @@ export class Cultureland {
 
         if (pins.length < 1 || pins.length > 10) throw new CulturelandError("RangeError", "핀번호는 1개 이상, 10개 이하여야 합니다.");
 
-        const onlyMobileVouchers = pins.every(pin => pin.parts![3].length === 4); // 모바일문화상품권만 있는지
+        const onlyMobileVouchers = pins.every(pin => pin.parts[3].length === 4); // 모바일문화상품권만 있는지
 
         // 선행 페이지 요청을 보내지 않으면 잘못된 접근 오류 발생
         await this.client.get(
@@ -193,8 +198,7 @@ export class Cultureland {
             transkeyUuid: transkey.transkeyUuid
         };
 
-        await Promise.all(new Array(pins.length).fill(null).map(async (_, i) => {
-            const parts = pins[i]?.parts || ["", "", "", ""];
+        await Promise.all(pins.map(async ({ parts }, i) => {
             const pinCount = i + 1; // scr0x이 아닌 scr1x부터 시작하기 때문에 1부터 시작
 
             const txtScr4 = `txtScr${pinCount}4`;
@@ -235,22 +239,21 @@ export class Cultureland {
 
         const chargeResult: string = await chargeResultRequest.text(); // 충전 결과 받아오기
 
-        const parsedResults = parse(chargeResult) // 충전 결과 HTML 파싱
-            .getElementsByTagName("tbody")[0]
-            .getElementsByTagName("tr");
+        const rows = parse(chargeResult).querySelector("tbody")?.getElementsByTagName("tr") ?? [];
+        const results = rows.slice(0, pins.length).map(row => {
+            const [, , message, amountCell] = row.getElementsByTagName("td");
+            if (!message || !amountCell) throw new CulturelandError("ResponseError", "충전 결과 항목을 찾을 수 없습니다.");
+            const amount = parseInt(amountCell.innerText.replace(/,/g, "").replace("원", ""), 10);
+            if (!Number.isFinite(amount)) invalidResponse();
+            return { message: message.innerText, amount };
+        });
 
-        const results: Types.CulturelandCharge[] = [];
-
-        for (let i = 0; i < pins.length; i++) {
-            const chargeResult = parsedResults[i].getElementsByTagName("td");
-
-            results.push({
-                message: chargeResult[2].innerText as Types.CulturelandCharge["message"],
-                amount: parseInt(chargeResult[3].innerText.replace(/,/g, "").replace("원", ""))
-            });
+        const [first] = results;
+        if (!first || results.length !== pins.length) {
+            throw new CulturelandError("ResponseError", "일부 상품권의 충전 결과를 찾을 수 없습니다.");
         }
 
-        return isSinglePin ? results[0] : results;
+        return isSinglePin ? first : results;
     }
 
     /**
@@ -299,11 +302,9 @@ export class Cultureland {
                 }
             });
 
-            const phoneInfo: Types.PhoneInfoResponse = await phoneInfoRequest.json();
-            if (phoneInfo.errMsg !== "정상") {
-                if (phoneInfo.errMsg) throw new CulturelandError("LookupError", phoneInfo.errMsg);
-                else throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
-            }
+            const phoneInfo = await readObject(phoneInfoRequest);
+            checkLookup(phoneInfo.errMsg, "정상");
+            assertStrings(phoneInfo, "hpNo1", "hpNo2", "hpNo3");
 
             phoneNumber = phoneInfo.hpNo1 + phoneInfo.hpNo2 + phoneInfo.hpNo3;
         }
@@ -311,7 +312,7 @@ export class Cultureland {
         const sendGiftRequest = await this.client.post("https://m.cultureland.co.kr/gft/gftPhoneCashProc.do", new URLSearchParams({
             revEmail: "",
             sendType: "S",
-            userKey: userInfo.userKey!.toString(),
+            userKey: userInfo.userKey,
             limitGiftBank: "N",
             bankRM: "OK",
             giftCategory: "M",
@@ -346,10 +347,10 @@ export class Cultureland {
             const barcodeData: string = await barcodeDataRequest.text();
 
             // 선물 결과에서 핀번호(바코드 번호) 파싱
-            const pinCode: string = barcodeData
-                .split("<span>바코드번호</span>")[1]
-                .split("</span>")[0]
-                .split("<span>")[1];
+            const spans = parse(barcodeData).getElementsByTagName("span");
+            const label = spans.findIndex(span => span.innerText.trim() === "바코드번호");
+            const pinCode = label >= 0 ? spans[label + 1]?.innerText.trim() : undefined;
+            if (!pinCode) throw new CulturelandError("ResponseError", "선물 결과에서 바코드 번호를 찾을 수 없습니다.");
 
             return {
                 pin: new Pin(pinCode),
@@ -375,15 +376,15 @@ export class Cultureland {
 
         const limitInfoRequest = await this.client.post("https://m.cultureland.co.kr/gft/chkGiftLimitAmt.json");
 
-        const limitInfo: Types.GiftLimitResponse = await limitInfoRequest.json();
-        if (limitInfo.errMsg !== "정상") {
-            if (limitInfo.errMsg) throw new CulturelandError("LookupError", limitInfo.errMsg);
-            else throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
-        }
+        const limitInfo = await readObject(limitInfoRequest);
+        checkLookup(limitInfo.errMsg, "정상");
+        const { giftVO } = limitInfo;
+        assertObject(giftVO);
+        if (typeof giftVO.ccashRemainAmt !== "number" || typeof giftVO.ccashLimitAmt !== "number") invalidResponse();
 
         return {
-            remain: limitInfo.giftVO.ccashRemainAmt,
-            limit: limitInfo.giftVO.ccashLimitAmt
+            remain: giftVO.ccashRemainAmt,
+            limit: giftVO.ccashLimitAmt
         };
     }
 
@@ -421,13 +422,13 @@ export class Cultureland {
 
         // 컬쳐랜드 파라미터
         const tfsSeq = googlePage.match(/<input type="hidden" id="hidTFSSeq" name="tfsSeq" value="(\d+)" \/>/)?.[1] ?? "";
-        const clientType = googlePage.match(/<input type="hidden" name="clientType"			id="clientType"			value="(\w*)"\/>/)?.[1] ?? "MWEB";
-        const fee = parseInt(googlePage.match(/<input type="hidden" name="fee"					id="fee"				value="([\d.]*)">/)?.[1] ?? "0.03");
-        const freeFeeYn = googlePage.match(/<input type="hidden" name="freeFeeYn"			id="freeFeeYn"			value="(\w*)">/)?.[1] ?? "";
-        const freefeeReaminAmt = googlePage.match(/<input type="hidden" name="freefeeReaminAmt"	id="freefeeReaminAmt"	value="([\d,.]*)">/)?.[1] ?? ""; // freeFeeRemainAmount
-        const freeFeeRate = googlePage.match(/<input type="hidden" name="freeFeeRate"			id="freeFeeRate"		value="([\d.]*)">/)?.[1] ?? "";
-        const freeFeeEvUseYN = googlePage.match(/<input type="hidden" name="freeFeeEvUseYN"		id="freeFeeEvUseYN"		value="(\w*)">/)?.[1] ?? "";
-        const eventCode = googlePage.match(/<input type="hidden" name="eventCode"			id="eventCode"			value="([^"]*)">/)?.[1] ?? "";
+        const clientType = googlePage.match(/<input type="hidden" name="clientType"\t{3}id="clientType"\t{3}value="(\w*)"\/>/)?.[1] ?? "MWEB";
+        const fee = parseInt(googlePage.match(/<input type="hidden" name="fee"\t{5}id="fee"\t{4}value="([\d.]*)">/)?.[1] ?? "0.03");
+        const freeFeeYn = googlePage.match(/<input type="hidden" name="freeFeeYn"\t{3}id="freeFeeYn"\t{3}value="(\w*)">/)?.[1] ?? "";
+        const freefeeReaminAmt = googlePage.match(/<input type="hidden" name="freefeeReaminAmt"\tid="freefeeReaminAmt"\tvalue="([\d,.]*)">/)?.[1] ?? ""; // freeFeeRemainAmount
+        const freeFeeRate = googlePage.match(/<input type="hidden" name="freeFeeRate"\t{3}id="freeFeeRate"\t{2}value="([\d.]*)">/)?.[1] ?? "";
+        const freeFeeEvUseYN = googlePage.match(/<input type="hidden" name="freeFeeEvUseYN"\t{2}id="freeFeeEvUseYN"\t{2}value="(\w*)">/)?.[1] ?? "";
+        const eventCode = googlePage.match(/<input type="hidden" name="eventCode"\t{3}id="eventCode"\t{3}value="([^"]*)">/)?.[1] ?? "";
         const cpnType = googlePage.match(/<input type="hidden" id="cpnType" name="cpnType" value="(\w*)"\/>/)?.[1] ?? "G";
 
         // 페이투스 파라미터
@@ -444,7 +445,7 @@ export class Cultureland {
         const SUB_ID = googlePage.match(/<input type="hidden" name="SUB_ID" (id="SUB_ID" )?value="(\d*)">/)?.[1] ?? "";
         const ReturnURL = googlePage.match(/<input type="hidden" name="ReturnURL" value="([^"]*)">/)?.[1] ?? "https://m.cultureland.co.kr/cpn/paytusReturnUrl.do";
         const RetryURL = googlePage.match(/<input type="hidden" name="RetryURL" value="([^"]*)">/)?.[1] ?? "";
-        const mallUserID = googlePage.match(/<input type="hidden" name="mallUserID" value="([^"]*)">/)?.[1] ?? userInfo.userKey!;
+        const mallUserID = googlePage.match(/<input type="hidden" name="mallUserID" value="([^"]*)">/)?.[1] ?? userInfo.userKey;
         const BuyerName = googlePage.match(/<input type="hidden" name="BuyerName" value="([^"]*)">/)?.[1] ?? "";
         const Moid = googlePage.match(/<input type="hidden" name="Moid" value="(\w*)">/)?.[1] ?? "";
         const popupUrl = googlePage.match(/<input type="hidden" name=popupUrl id="popupUrl" value="([^"]*)">/)?.[1] ?? "https://pg.paytus.co.kr/pay/interfaceURL.jsp";
@@ -474,29 +475,36 @@ export class Cultureland {
             }
         });
 
-        const phoneInfo: Types.PhoneInfoResponse = await phoneInfoRequest.json();
-        if (phoneInfo.errMsg !== "정상") {
-            if (phoneInfo.errMsg) throw new CulturelandError("LookupError", phoneInfo.errMsg);
-            else throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
-        }
+        const phoneInfo = await readObject(phoneInfoRequest);
+        checkLookup(phoneInfo.errMsg, "정상");
+
+        const getGoogleHistory = async () => {
+            const request = await this.client.post("https://m.cultureland.co.kr/cpn/googleBuyHisItem.json", new URLSearchParams({
+                addDay: "0",
+                searchYear: "",
+                searchMonth: "",
+                pageSize: "20",
+                cancelType: "",
+                page: "1",
+                tabFlag: "cash",
+                inputHp: ""
+            }), {
+                headers: {
+                    "Referer": "https://m.cultureland.co.kr/cpn/googleBuyHis.do"
+                }
+            });
+
+            const { cpnVO, list } = await readObject(request);
+            assertObject(cpnVO);
+            if (typeof cpnVO.totalCnt !== "number") invalidResponse();
+            return {
+                totalCnt: cpnVO.totalCnt,
+                list: readItems(list, "Amount", "FaceValue", "ReceiveInfo", "ScrachNo", "PurchaseCertNo")
+            };
+        };
 
         // 기프트 코드 구매 전 구매 내역
-        const oldGoogleHistoryRequest = await this.client.post("https://m.cultureland.co.kr/cpn/googleBuyHisItem.json", new URLSearchParams({
-            addDay: "0",
-            searchYear: "",
-            searchMonth: "",
-            pageSize: "20",
-            cancelType: "",
-            page: "1",
-            tabFlag: "cash",
-            inputHp: ""
-        }), {
-            headers: {
-                "Referer": "https://m.cultureland.co.kr/cpn/googleBuyHis.do"
-            }
-        });
-
-        const oldGoogleHistory: Types.GooglePlayHistoryResponse = await oldGoogleHistoryRequest.json();
+        const oldGoogleHistory = await getGoogleHistory();
 
         const payload = new URLSearchParams({
             tfsSeq: tfsSeq,
@@ -528,7 +536,7 @@ export class Cultureland {
             BuyerName: decodeURIComponent(BuyerName),
             Moid: Moid,
             popupUrl: decodeURIComponent(popupUrl),
-            BuyerTel: userInfo.phone!,
+            BuyerTel: userInfo.phone,
             BuyerEmail: decodeURIComponent(BuyerEmail),
             BuyerAddr: BuyerAddr,
             merchantKey: merchantKey,
@@ -544,7 +552,7 @@ export class Cultureland {
             amount: amount.toString(),
             rdSendType: "rdlms",
             chkLms: "M",
-            recvHP: userInfo.phone!,
+            recvHP: userInfo.phone,
             buyType: "CASH",
             chkAgree_paytus: "on"
         });
@@ -559,7 +567,7 @@ export class Cultureland {
             }
         });
 
-        const sendGoogle: Types.GooglePlayBuyResponse = await sendGoogleRequest.json();
+        const sendGoogle = await readObject(sendGoogleRequest);
 
         if (sendGoogle.errCd !== "0" || sendGoogle.errMsg !== "정상") {
             if (sendGoogle.errCd == "1001") throw new CulturelandError("SafeLockRequiredError", "안심금고 서비스 가입 후 Google Play 기프트 코드 구매가 가능합니다.");
@@ -567,78 +575,41 @@ export class Cultureland {
             else if (sendGoogle.errCd == "-998") throw new CulturelandError("PurchaseRestrictedError", "전용계좌, 계좌이체, 무통장입금으로 컬쳐캐쉬를 충전하신 경우 안전한 서비스 이용을 위해 구매 및 선물 서비스가 제한됩니다. 자세한 문의사항은 고객센터(1577-2111)로 문의주시기 바랍니다.");
             else if (sendGoogle.pinBuyYn == "Y") throw new CulturelandError("DeliverFailError", "발송에 실패 하였습니다. 구매내역에서 재발송 해주세요!");
             else if (sendGoogle.pinBuyYn == "N") throw new CulturelandError("PurchaseError", `구매에 실패 하였습니다. (실패 사유 : ${sendGoogle.errMsg}) 다시 구매해 주세요!`);
-            else if (sendGoogle.errMsg) throw new CulturelandError("PurchaseError", sendGoogle.errMsg.replace(/<br>/g, " "));
+            else if (typeof sendGoogle.errMsg === "string" && sendGoogle.errMsg) throw new CulturelandError("PurchaseError", sendGoogle.errMsg.replace(/<br>/g, " "));
             else throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
         }
 
         // 기프트 코드 구매 후 구매 내역
-        let googleHistoryRequest = await this.client.post("https://m.cultureland.co.kr/cpn/googleBuyHisItem.json", new URLSearchParams({
-            addDay: "0",
-            searchYear: "",
-            searchMonth: "",
-            pageSize: "20",
-            cancelType: "",
-            page: "1",
-            tabFlag: "cash",
-            inputHp: ""
-        }), {
-            headers: {
-                "Referer": "https://m.cultureland.co.kr/cpn/googleBuyHis.do"
-            }
-        });
-
-        let googleHistory: Types.GooglePlayHistoryResponse = await googleHistoryRequest.json();
+        let googleHistory = await getGoogleHistory();
 
         // 기프트 코드 구매 내역의 수가 변할 때까지 최대 10회 반복
         for (let i = 0; i < 10; i++) {
-            if (googleHistory.cpnVO.totalCnt !== oldGoogleHistory.cpnVO.totalCnt) break;
+            if (googleHistory.totalCnt !== oldGoogleHistory.totalCnt) break;
 
             await new Promise(resolve => setTimeout(resolve, 1000)); // 1초 대기
-
-            googleHistoryRequest = await this.client.post("https://m.cultureland.co.kr/cpn/googleBuyHisItem.json", new URLSearchParams({
-                addDay: "0",
-                searchYear: "",
-                searchMonth: "",
-                pageSize: "20",
-                cancelType: "",
-                page: "1",
-                tabFlag: "cash",
-                inputHp: ""
-            }), {
-                headers: {
-                    "Referer": "https://m.cultureland.co.kr/cpn/googleBuyHis.do"
-                }
-            });
-
-            googleHistory = await googleHistoryRequest.json();
+            googleHistory = await getGoogleHistory();
         }
 
         // 기프트 코드 구매 내역의 수가 구매한 기프트 코드의 수만큼 변하지 않음
-        if (googleHistory.cpnVO.totalCnt !== oldGoogleHistory.cpnVO.totalCnt + quantity) throw new CulturelandError("LookupError", "구매한 기프트 코드의 정보를 가져올 수 없습니다. 본인 번호로 발송된 코드를 확인해 주세요.");
+        if (googleHistory.totalCnt !== oldGoogleHistory.totalCnt + quantity) throw new CulturelandError("LookupError", "구매한 기프트 코드의 정보를 가져올 수 없습니다. 본인 번호로 발송된 코드를 확인해 주세요.");
 
         // 구매 전 기프트 코드 내역과 대조
         const googleGifts = googleHistory.list.filter(
-            history =>
-                parseInt(history.item.Amount) === amount &&
-                parseInt(history.item.FaceValue) === amount &&
-                history.item.ReceiveInfo === userInfo.phone &&
-                !oldGoogleHistory.list.find(_history => _history.item.ScrachNo === history.item.ScrachNo)
+            item =>
+                parseInt(item.Amount) === amount &&
+                parseInt(item.FaceValue) === amount &&
+                item.ReceiveInfo === userInfo.phone &&
+                !oldGoogleHistory.list.some(previous => previous.ScrachNo === item.ScrachNo)
         );
 
         // 새로운 기프트 코드 구매 내역의 수가 구매한 기프트 코드의 수와 일치하지 않음
         if (googleGifts.length !== quantity) throw new CulturelandError("LookupError", "구매한 기프트 코드의 정보를 가져올 수 없습니다. 본인 번호로 발송된 코드를 확인해 주세요.");
 
-        const results: Types.CulturelandGooglePlay[] = [];
-
-        for (const googleGift of googleGifts) {
-            results.push({
-                pin: googleGift.item.ScrachNo,
-                url: "https://play.google.com/redeem?code=" + googleGift.item.ScrachNo,
-                certNumber: googleGift.item.PurchaseCertNo
-            });
-        }
-
-        return results;
+        return googleGifts.map(item => ({
+            pin: item.ScrachNo,
+            url: "https://play.google.com/redeem?code=" + item.ScrachNo,
+            certNumber: item.PurchaseCertNo
+        }));
     }
 
     /**
@@ -652,11 +623,9 @@ export class Cultureland {
 
         const userInfoRequest = await this.client.post("https://m.cultureland.co.kr/tgl/flagSecCash.json");
 
-        const userInfo: Types.UserInfoResponse = await userInfoRequest.json();
-        if (userInfo.resultMessage !== "성공") {
-            if (userInfo.resultMessage) throw new CulturelandError("LookupError", userInfo.resultMessage);
-            else throw new CulturelandError("ResponseError", "잘못된 응답이 반환되었습니다.");
-        }
+        const userInfo = await readObject(userInfoRequest);
+        checkLookup(userInfo.resultMessage, "성공");
+        assertStrings(userInfo, "Phone", "SafeLevel", "CashPwd", "RegDate", "userId", "userKey", "userIp", "idx", "category");
 
         return {
             phone: userInfo.Phone,
@@ -684,16 +653,17 @@ export class Cultureland {
 
         const memberInfo: string = await memberInfoRequest.text();
 
-        if (!memberInfo.includes("meTop_info")) throw new CulturelandError("LookupError", "멤버 정보를 가져올 수 없습니다.");
+        const memberData = parse(memberInfo).getElementById("meTop_info");
+        if (!memberData) throw new CulturelandError("LookupError", "멤버 정보를 가져올 수 없습니다.");
 
-        const memberData = parse(memberInfo) // 멤버 정보 HTML 파싱
-            .getElementById("meTop_info")!;
-
-        return {
-            id: memberData.getElementsByTagName("span")[0].innerText,
-            name: memberData.getElementsByTagName("strong")[0].innerText.trim(),
-            verificationLevel: memberData.getElementsByTagName("p")[0].innerText as Types.CulturelandMember["verificationLevel"]
-        };
+        const member: Types.CulturelandMember = {};
+        const id = memberData.querySelector("span")?.innerText;
+        const name = memberData.querySelector("strong")?.innerText.trim();
+        const verificationLevel = memberData.querySelector("p")?.innerText.trim();
+        if (id !== undefined) member.id = id;
+        if (name !== undefined) member.name = name;
+        if (verificationLevel === "본인인증") member.verificationLevel = verificationLevel;
+        return member;
     }
 
     /**
@@ -719,17 +689,24 @@ export class Cultureland {
             }
         });
 
-        const cashLogs: Types.CashLogsResponse = await cashLogsRequest.json();
+        const cashLogs = readItems(
+            await readJson(cashLogsRequest),
+            "Note", "memberCode", "memberName", "inAmount", "outAmount", "balance", "accType", "accDate", "accTime"
+        );
 
-        return cashLogs.map(log => ({
-            title: log.item.Note,
-            merchantCode: log.item.memberCode,
-            merchantName: log.item.memberName,
-            amount: parseInt(log.item.inAmount) - parseInt(log.item.outAmount),
-            balance: parseInt(log.item.balance),
-            spendType: log.item.accType as Types.CulturelandCashLog["spendType"],
-            timestamp: Date.parse(log.item.accDate.replace(/(\d{4})(\d{2})(\d{2})/g, "$1-$2-$3") + " " + log.item.accTime.replace(/(\d{2})(\d{2})(\d{2})/g, "$1:$2:$3"))
-        }));
+        return cashLogs.map(item => {
+            const spendType = item.accType;
+            if (spendType !== "사용" && spendType !== "사용취소" && spendType !== "충전") invalidResponse();
+            return {
+                title: item.Note,
+                merchantCode: item.memberCode,
+                merchantName: item.memberName,
+                amount: parseInt(item.inAmount) - parseInt(item.outAmount),
+                balance: parseInt(item.balance),
+                spendType,
+                timestamp: Date.parse(item.accDate.replace(/(\d{4})(\d{2})(\d{2})/g, "$1-$2-$3") + " " + item.accTime.replace(/(\d{2})(\d{2})(\d{2})/g, "$1:$2:$3"))
+            };
+        });
     }
 
     /**
@@ -740,7 +717,8 @@ export class Cultureland {
      */
     public async isLogin() {
         const isLoginRequest = await this.client.post("https://m.cultureland.co.kr/mmb/isLogin.json");
-        const isLogin = await isLoginRequest.json();
+        const isLogin = await readJson(isLoginRequest);
+        if (typeof isLogin !== "boolean") invalidResponse();
         return isLogin;
     }
 
