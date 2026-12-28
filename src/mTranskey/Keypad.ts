@@ -4,8 +4,8 @@ import Seed from "./Seed";
 import type mTranskey from "./Transkey";
 import type { ServletData } from "./types";
 
-const specialChars = ["`", "~", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+", "[", "{", "]", "}", "\\", "|", ";", ":", "/", "?", ",", "<", ".", ">", "'", "\"", "+", "-", "*", "/"];
-const lowerChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "a", "s", "d", "f", "g", "h", "j", "k", "l", "z", "x", "c", "v", "b", "n", "m"];
+const specialChars = [..."`~!@#$%^&*()-_=+[{]}\\|;:/?,<.>'\"+-*/"];
+const lowerChars = [..."1234567890qwertyuiopasdfghjklzxcvbnm"];
 const lowerKeyBlankHash = "997e5efa6dfa3cf8e0a1a27eeb30ed02";
 const numberKeyHashes = [
     "a23da146c706191d54597b01b6813fee", // 0
