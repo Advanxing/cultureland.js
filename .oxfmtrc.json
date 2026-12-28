@@ -1,0 +1,11 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "tabWidth": 4,
+    "printWidth": 120,
+    "singleQuote": false,
+    "semi": true,
+    "arrowParens": "avoid",
+    "trailingComma": "none",
+    "sortPackageJson": false,
+    "ignorePatterns": ["pnpm-lock.yaml"]
+}

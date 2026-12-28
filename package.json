@@ -5,11 +5,18 @@
     "type": "module",
     "exports": "./dist/index.mjs",
     "types": "./dist/index.d.mts",
-    "files": ["dist"],
+    "files": [
+        "dist"
+    ],
     "scripts": {
         "build": "tsdown",
         "dev": "tsdown --watch",
         "typecheck": "tsc --noEmit",
+        "lint": "oxlint",
+        "lint:fix": "oxlint --fix",
+        "format": "oxfmt --write",
+        "format:check": "oxfmt --check",
+        "check": "pnpm typecheck && pnpm lint && pnpm format:check",
         "prepack": "pnpm run build"
     },
     "repository": {
@@ -34,6 +41,8 @@
     },
     "devDependencies": {
         "@types/node": "^26.6.12",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.99.0",
         "tsdown": "^0.23.13",
         "typescript": "^7.1.2"
     },
