@@ -1,8 +1,8 @@
 import crypto from "crypto";
-import Jimp from "jimp";
-import Seed from "./Seed.js";
-import mTranskey from "./Transkey.js";
-import { ServletData } from "./types.js";
+import { Jimp, type JimpInstance, JimpMime } from "jimp";
+import Seed from "./Seed";
+import mTranskey from "./Transkey";
+import { type ServletData } from "./types";
 
 const specialChars = ["`", "~", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+", "[", "{", "]", "}", "\\", "|", ";", ":", "/", "?", ",", "<", ".", ">", "'", "\"", "+", "-", "*", "/"];
 const lowerChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "a", "s", "d", "f", "g", "h", "j", "k", "l", "z", "x", "c", "v", "b", "n", "m"];
@@ -108,7 +108,7 @@ export class Keypad {
         })).then(res => res.arrayBuffer());
 
         const keyImage = await Jimp.read(Buffer.from(keyImageBuffer));
-        const keys: Jimp[] = [];
+        const keys: JimpInstance[] = [];
 
         for (let y = 0; y < (this.keyboardType === "qwerty" ? 4 : 3); y++) { // 키패드 세로 칸만큼 반복
             for (let x = 0; x < (this.keyboardType === "qwerty" ? 11 : 4); x++) { // 키패드 가로 칸만큼 반복
@@ -121,12 +121,12 @@ export class Keypad {
                 ) continue; // 불필요한 키는 건너뛰기
 
                 const img = keyImage.clone()
-                    .crop(
-                        this.keyboardType === "qwerty" ? x * 54 + 22 : x * 160 + 70, // x 좌표
-                        this.keyboardType === "qwerty" ? y * 80 + 30 : y * 102 + 45, // y 좌표
-                        this.keyboardType === "qwerty" ? 15 : 20, // 너비
-                        this.keyboardType === "qwerty" ? 45 : 25 // 높이
-                    ); // 키패드 칸의 중앙만 남게 사진을 잘라냄
+                    .crop({
+                        x: this.keyboardType === "qwerty" ? x * 54 + 22 : x * 160 + 70, // x 좌표
+                        y: this.keyboardType === "qwerty" ? y * 80 + 30 : y * 102 + 45, // y 좌표
+                        w: this.keyboardType === "qwerty" ? 15 : 20, // 너비
+                        h: this.keyboardType === "qwerty" ? 45 : 25 // 높이
+                    }); // 키패드 칸의 중앙만 남게 사진을 잘라냄
 
                 keys.push(img);
             }
@@ -135,7 +135,7 @@ export class Keypad {
         const layout: number[] = [];
         let i = 0;
         for (const key of keys) {
-            const keyPayload = await key.getBufferAsync(Jimp.MIME_BMP);
+            const keyPayload = await key.getBuffer(JimpMime.bmp)
             const keyHash = crypto.createHash("md5").update(new Uint8Array(keyPayload)).digest("hex"); // 키 사진의 해시
 
             if (this.keyboardType === "qwerty") {

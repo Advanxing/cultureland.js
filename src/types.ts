@@ -1,4 +1,4 @@
-import Pin from "./Pin.js";
+import Pin from "./Pin";
 
 /**
  * @example
@@ -82,7 +82,7 @@ export interface CulturelandVoucher {
      * 상품권의 잔액
      */
     balance: number;
-    /** 
+    /**
      * 상품권의 발행번호 (인증번호)
      */
     certNumber: string;

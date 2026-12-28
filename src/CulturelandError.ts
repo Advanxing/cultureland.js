@@ -1,4 +1,4 @@
-import { CulturelandErrorNames } from "./types";
+import { type CulturelandErrorNames } from "./types";
 
 /**
  * 커스텀 오류 클래스입니다.
@@ -19,7 +19,7 @@ export class CulturelandError extends Error {
     /**
      * 오류 이름
      */
-    public get name() {
+    public override get name() {
         return this._name;
     }
 }
