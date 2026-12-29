@@ -1,9 +1,9 @@
-import Cultureland from "./Cultureland.js";
+import Cultureland from "./Cultureland";
 
-export * from "./CulturelandError.js";
-export * as mTranskey from "./mTranskey/index.js";
-export * from "./Pin.js";
-export * as Types from "./types.js";
-export * from "./request/FetchClient.js";
-export * from "./request/CookieJar.js";
+export * from "./CulturelandError";
+export * as mTranskey from "./mTranskey/index";
+export * from "./Pin";
+export * as Types from "./types";
+export * from "./request/FetchClient";
+export * from "./request/CookieJar";
 export default Cultureland;

@@ -1,8 +1,20 @@
 import crypto from "crypto";
-import { rsaEncrypt, CULTURELAND_PUBLICKEY } from "./RSA.js";
-import Keypad from "./Keypad.js";
-import { ServletData } from "./types.js";
-import FetchClient from "../request/FetchClient.js";
+import { rsaEncrypt, CULTURELAND_PUBLICKEY } from "./RSA";
+import Keypad from "./Keypad";
+import type { ServletData } from "./types";
+import CulturelandError from "../CulturelandError";
+import type FetchClient from "../request/FetchClient";
+
+function parseKeyPositions(section: string, keyboard: "qwerty" | "number"): [number, number][] {
+    const keys = section.split(keyboard + "Mobile.push(key);").slice(0, -1);
+    return keys.map(key => {
+        const point = key.match(/key\.addPoint\((\d+), (\d+)\);/);
+        if (!point?.[1] || !point[2]) {
+            throw new CulturelandError("ResponseError", "키패드 좌표를 찾을 수 없습니다.");
+        }
+        return [Number(point[1]), Number(point[2])];
+    });
+}
 
 export class mTranskey {
     public sessionKey: Uint8Array;
@@ -23,55 +35,45 @@ export class mTranskey {
      */
     public async getServletData(): Promise<ServletData> {
         // TK_requestToken
-        const requestTokenResponse: string = await this.client.get("https://m.cultureland.co.kr/transkeyServlet?op=getToken&" + new Date().getTime()).then(res => res.text());
+        const requestTokenResponse: string = await this.client
+            .get("https://m.cultureland.co.kr/transkeyServlet?op=getToken&" + new Date().getTime())
+            .then(res => res.text());
 
         const requestToken = requestTokenResponse.match(/var TK_requestToken=([\d-]+);/)?.[1] ?? "0";
 
         // initTime
-        const initTimeResponse: string = await this.client.get("https://m.cultureland.co.kr/transkeyServlet?op=getInitTime").then(res => res.text());
+        const initTimeResponse: string = await this.client
+            .get("https://m.cultureland.co.kr/transkeyServlet?op=getInitTime")
+            .then(res => res.text());
 
         const initTime = initTimeResponse.match(/var initTime='([\d-]+)';/)?.[1] ?? "0";
 
         // keyInfo (키 좌표)
-        const keyPositions: string = await this.client.post("https://m.cultureland.co.kr/transkeyServlet", new URLSearchParams({
-            "op": "getKeyInfo",
-            "key": this.encryptedSessionKey,
-            "transkeyUuid": this.transkeyUuid,
-            "useCert": "true",
-            "TK_requestToken": requestToken,
-            "mode": "Mobile"
-        })).then(res => res.text());
+        const keyPositions: string = await this.client
+            .post(
+                "https://m.cultureland.co.kr/transkeyServlet",
+                new URLSearchParams({
+                    op: "getKeyInfo",
+                    key: this.encryptedSessionKey,
+                    transkeyUuid: this.transkeyUuid,
+                    useCert: "true",
+                    TK_requestToken: requestToken,
+                    mode: "Mobile"
+                })
+            )
+            .then(res => res.text());
 
         const [qwerty, number] = keyPositions.split("var numberMobile = new Array();");
-
-        // keyInfo.qwerty
-        const qwertyInfo: [number, number][] = [];
-        const qwertyPoints = qwerty.split("qwertyMobile.push(key);");
-        qwertyPoints.pop();
-
-        for (const p of qwertyPoints) {
-            const points = p.matchAll(/key\.addPoint\((\d+), (\d+)\);/g);
-            const key = [...points][0];
-            qwertyInfo.push([parseInt(key[1]), parseInt(key[2])]); // 키 좌표
-        }
-
-        // keyInfo.number
-        const numberInfo: [number, number][] = [];
-        const numberPoints = number.split("numberMobile.push(key);");
-        numberPoints.pop();
-
-        for (const p of numberPoints) {
-            const points = p.matchAll(/key\.addPoint\((\d+), (\d+)\);/g);
-            const key = [...points][0];
-            numberInfo.push([parseInt(key[1]), parseInt(key[2])]); // 키 좌표
+        if (qwerty === undefined || number === undefined) {
+            throw new CulturelandError("ResponseError", "키패드 정보를 찾을 수 없습니다.");
         }
 
         return {
             requestToken,
             initTime,
             keyInfo: {
-                qwerty: qwertyInfo,
-                number: numberInfo
+                qwerty: parseKeyPositions(qwerty, "qwerty"),
+                number: parseKeyPositions(number, "number")
             }
         };
     }
@@ -85,15 +87,14 @@ export class mTranskey {
      * @param fieldType 키패드 종류 (`password`)
      * @returns Keypad
      */
-    public createKeypad(servletData: ServletData, keyboardType: "qwerty" | "number", name: string, inputName: string, fieldType = "password") {
-        return new Keypad(
-            this,
-            servletData,
-            keyboardType,
-            name,
-            inputName,
-            fieldType
-        );
+    public createKeypad(
+        servletData: ServletData,
+        keyboardType: "qwerty" | "number",
+        name: string,
+        inputName: string,
+        fieldType = "password"
+    ) {
+        return new Keypad(this, servletData, keyboardType, name, inputName, fieldType);
     }
 }
 

@@ -1,4 +1,4 @@
-import { CulturelandErrorNames } from "./types";
+import type { CulturelandErrorNames } from "./types";
 
 /**
  * 커스텀 오류 클래스입니다.
@@ -11,7 +11,11 @@ export class CulturelandError extends Error {
      * @param name 오류 이름
      * @param message 오류 메시지
      */
-    public constructor(name: CulturelandErrorNames, message: string, public additionalValues?: any) {
+    public constructor(
+        name: CulturelandErrorNames,
+        message: string,
+        public additionalValues?: any
+    ) {
         super(message);
         this._name = name;
     }
@@ -19,7 +23,7 @@ export class CulturelandError extends Error {
     /**
      * 오류 이름
      */
-    public get name() {
+    public override get name() {
         return this._name;
     }
 }

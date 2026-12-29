@@ -1,4 +1,4 @@
-import Pin from "./Pin.js";
+import type Pin from "./Pin";
 
 /**
  * @example
@@ -17,11 +17,20 @@ import Pin from "./Pin.js";
  * "PinValidationError" - 컬쳐랜드 핀번호 형식이 올바르지 않은 경우
  */
 export type CulturelandErrorNames =
-    "ResponseError" | "LoginRequiredError" | "InvalidPinError" |
-    "RangeError" | "SafeLockRequiredError" | "ItemUnavailableError" |
-    "PurchaseRestrictedError" | "DeliverFailError" | "PurchaseError" |
-    "LookupError" | "LoginError" | "LoginRestrictedError" |
-    "PinValidationError" | "UnknownError";
+    | "ResponseError"
+    | "LoginRequiredError"
+    | "InvalidPinError"
+    | "RangeError"
+    | "SafeLockRequiredError"
+    | "ItemUnavailableError"
+    | "PurchaseRestrictedError"
+    | "DeliverFailError"
+    | "PurchaseError"
+    | "LookupError"
+    | "LoginError"
+    | "LoginRestrictedError"
+    | "PinValidationError"
+    | "UnknownError";
 
 export type CulturelandPinParts = [string, string, string, string];
 
@@ -41,17 +50,17 @@ export interface VoucherResponse {
             levyamount: string;
             Store_name: string;
             LevyDate: string;
-        }
-    }[]
+        };
+    }[];
 }
 
 export type VoucherResultOther = {
-    FaceValue: number,
-    ExpiryDate: string,
-    RegDate: string,
-    State: string,
-    CertNo: string,
-    Balance: number
+    FaceValue: number;
+    ExpiryDate: string;
+    RegDate: string;
+    State: string;
+    CertNo: string;
+    Balance: number;
 }[];
 
 export interface SpendHistory {
@@ -82,7 +91,7 @@ export interface CulturelandVoucher {
      * 상품권의 잔액
      */
     balance: number;
-    /** 
+    /**
      * 상품권의 발행번호 (인증번호)
      */
     certNumber: string;
@@ -352,10 +361,10 @@ export interface GooglePlayHistoryResponse {
             ScrachNo: string;
             LevyDate: string;
             cnclLmtDate: string;
-        }
+        };
     }[];
     cpnVO: {
-        buyType: null,
+        buyType: null;
         cpgm: null;
         couponNm: null;
         contentsCd: null;
@@ -448,7 +457,7 @@ export interface GooglePlayHistoryResponse {
         eventCode: null;
         cpnType: "";
         salePer: null;
-    }
+    };
 }
 
 export interface UserInfoResponse {
@@ -538,50 +547,50 @@ export interface CulturelandMember {
 
 export type CashLogsResponse = {
     item: {
-        accDate: string,
-        memberCode: string,
-        outAmount: string,
-        balance: string,
-        inAmount: string,
-        NUM: string,
-        Note: string,
-        accTime: string,
-        memberName: string,
-        accType: string,
-        safeAmount: string
-    }
+        accDate: string;
+        memberCode: string;
+        outAmount: string;
+        balance: string;
+        inAmount: string;
+        NUM: string;
+        Note: string;
+        accTime: string;
+        memberName: string;
+        accType: string;
+        safeAmount: string;
+    };
 }[];
 
 export interface CulturelandCashLog {
     /**
      * 내역 제목
      */
-    title: string,
+    title: string;
     /**
      * 사용 가맹점 코드
      */
-    merchantCode: string,
+    merchantCode: string;
     /**
      * 사용 가맹점 이름
      */
-    merchantName: string,
+    merchantName: string;
     /**
      * 사용 금액
      */
-    amount: number,
+    amount: number;
     /**
      * 사용 후 남은 잔액
      */
-    balance: number,
+    balance: number;
     /**
      * 사용 종류
      */
-    spendType: "사용" | "사용취소" | "충전",
+    spendType: "사용" | "사용취소" | "충전";
     /**
      * 사용 시각
      */
-    timestamp: number
-};
+    timestamp: number;
+}
 
 export interface CulturelandLogin {
     /**
