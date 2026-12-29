@@ -6,19 +6,19 @@ import type { ServletData } from "./types";
 
 const specialChars = [..."`~!@#$%^&*()-_=+[{]}\\|;:/?,<.>'\"+-*/"];
 const lowerChars = [..."1234567890qwertyuiopasdfghjklzxcvbnm"];
-const lowerKeyBlankHash = "997e5efa6dfa3cf8e0a1a27eeb30ed02";
+const lowerKeyBlankHash = "0472862dc038fb09429696bc186517be";
 const numberKeyHashes = [
-    "a23da146c706191d54597b01b6813fee", // 0
-    "47b35f315e80e955cbbc099926cdcb0c", // 1
-    "00adba3a2cc9b45ebd3cc02e2e2886e1", // 2
-    "325ccb0511e033e9faec110a84eea8ab", // 3
-    "2e333c1384074a6c2f3c5b196d0cc23b", // 4
-    "44a66459f3f9c922f01cda54705cc1d3", // 5
-    "1c8a78237189cd67eaf896e5643e21d7", // 6
-    "834d0bf6f5bfee4776f6db1f38eb7453", // 7
-    "64e333a7f9b0aa9cf0310b7f721a6b4e", // 8
-    "cb240797063e081c6a539b2b15b9c447", // 9
-    "9c87ff1abc394dae90c07f2dec95bec5" // blank
+    "849f0032b6d28eed8a62eafcf107df10", // 0
+    "64b7dc6c955099fd56ebe741d4a4b125", // 1
+    "30cd8f2a83c30a84dd4a16c9f4ae860d", // 2
+    "4637858b53160b14d4a75c019e0c4784", // 3
+    "43cd3c2acc856df740bb3a4c47ff02cc", // 4
+    "854ed29e61fd4b131262482e50f08924", // 5
+    "02d47af30dc90e0f2ac42a2e9ebd3eca", // 6
+    "00338582aa6b100e82f88d5228eebae6", // 7
+    "6b32496e557d291feee460d580cb681c", // 8
+    "a373165cf569770f57ef53bb47937c49", // 9
+    "cf40a1de3f93b4a025409b5efa5aa210" // blank
 ];
 
 export class Keypad {
@@ -147,8 +147,7 @@ export class Keypad {
         const layout: number[] = [];
         let i = 0;
         for (const key of keys) {
-            const keyPayload = await key.getBuffer(JimpMime.bmp);
-            const keyHash = crypto.createHash("md5").update(new Uint8Array(keyPayload)).digest("hex"); // 키 사진의 해시
+            const keyHash = crypto.hash("md5", key.bitmap.data);
 
             if (this.keyboardType === "qwerty") {
                 if (keyHash === lowerKeyBlankHash) layout.push(-1); // 빈 칸
